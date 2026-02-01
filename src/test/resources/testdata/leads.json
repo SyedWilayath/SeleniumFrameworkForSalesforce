@@ -1,0 +1,16 @@
+{
+  "leads": [
+    {
+      "firstName": "John",
+      "lastName": "Doe",
+      "company": "Acme Corp",
+      "email": "john.doe+{{timestamp}}@example.com"
+    },
+    {
+      "firstName": "Test",
+      "lastName": "Lead",
+      "company": "Example Ltd",
+      "email": "test.lead+{{timestamp}}@example.com"
+    }
+  ]
+}

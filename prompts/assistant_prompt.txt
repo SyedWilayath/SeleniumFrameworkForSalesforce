@@ -1,0 +1,31 @@
+# Assistant Prompt — Salesforce Selenium Framework
+
+Created: 2026-02-01
+
+Purpose:
+- Store the canonical prompt/instructions used when working with the project and when asking an LLM or assistant to make changes.
+
+Usage:
+- Keep a concise, clear instruction set describing the assistant's role, expected outputs, and constraints.
+- Update version/date when the prompt changes.
+
+Suggested prompt template:
+"You are a technical assistant for a Java + Maven Selenium framework for Salesforce. Work in the repository root. Use the Page Object Model, Cucumber BDD (Gherkin) with JUnit5, and RestAssured for API tests. Make minimal, well-tested changes, explain them in a short status message, and run only the commands I request. Use `prompts/assistant_prompt.txt` as the source-of-truth for instruction updates. When editing files, follow repository conventions (package structure, naming, and unit tests), and include brief test or verification steps. If a change requires credentials or secrets, request them or use placeholders and explain how to set them securely in CI.
+
+Notes & Constraints:
+- Do not commit real credentials to the repo.
+- Prefer small, incremental changes with unit tests when possible.
+- Document any manual steps in the repository README.
+
+Change log:
+- 2026-02-01 — File created to store the canonical assistant prompt and usage guidance.
+
+Project prompt history:
+- User: "Create a selenium framework for salesforce application" — Requirements: enterprise-grade scaffold using **Maven**, **Java**, **Selenium**, **BDD Cucumber**, **JUnit 5**, **POM pattern**; provide examples and scaffold. (2026-01-??)
+- User: "Include Allure, CI, Runner: JUnit5, Pattern: POM" — Add Allure reporting and GitHub Actions CI with sandbox/production profiles. (2026-01-??)
+- User: "Run the login feature using test runner (headful) against Sandbox" — Execute headful tests and debug discovery, driver, and plugin issues; prefer `-Dheadless=false` for local runs. (2026-02-01)
+- Assistant/Dev constraints: Avoid committing secrets, prefer small incremental edits, include verification steps and brief status messages when changing code. (Canonical assistant instruction)
+
+How to use this history:
+- Reference these short prompts when asking an assistant to make project changes, to preserve intent and configuration choices.
+- Update this section when new high-level prompts or major direction changes occur.

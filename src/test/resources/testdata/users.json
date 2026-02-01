@@ -1,0 +1,6 @@
+{
+  "users": {
+    "sales_user": { "username": "sales_user@example.com", "password": "Password123" },
+    "sales_manager": { "username": "sales_manager@example.com", "password": "Password123" }
+  }
+}

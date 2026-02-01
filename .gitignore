@@ -1,0 +1,20 @@
+# Maven
+/target/
+
+# IDE
+/.idea/
+*.iml
+.vscode/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Allure results
+/allure-results/
+
+# Temporary files
+*.tmp

@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - org: sandbox
+            base_url: ${{ secrets.SANDBOX_URL }}
+            username: ${{ secrets.SANDBOX_USER }}
+            password: ${{ secrets.SANDBOX_PASSWORD }}
+          - org: production
+            base_url: ${{ secrets.PROD_URL }}
+            username: ${{ secrets.PROD_USER }}
+            password: ${{ secrets.PROD_PASSWORD }}
+    name: Build and Test (${{ matrix.org }})
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Cache Maven packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-m2-
+
+      - name: Run tests (${{ matrix.org }})
+        env:
+          BASE_URL: ${{ matrix.base_url }}
+          USERNAME: ${{ matrix.username }}
+          PASSWORD: ${{ matrix.password }}
+        run: mvn -B -Dheadless=true -Dbase.url=${BASE_URL} -Dusername=${USERNAME} -Dpassword=${PASSWORD} clean test
+
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-${{ matrix.org }}
+          path: target/allure-results
+
+      - name: Generate Allure Report (optional)
+        if: always()
+        uses: allure-framework/allure-action@v3
+        with:
+          results: target/allure-results
